@@ -186,7 +186,7 @@ footer b{color:var(--silver)}
     <form class="form" id="form" novalidate autocomplete="off">
       <div class="sub-h" style="margin-top:0">البيانات الشخصية</div>
       <div class="grid">
-        <div><label>الاسم الرباعي الكامل (كما في الهوية) <i>*</i></label><input name="fullName" required placeholder="الاسم الأول – الأب – الجد – العائلة"></div>
+        <div><label>الاسم الكامل (كما في الهوية) <i>*</i></label><input name="fullName" required placeholder="الاسم الأول والأخير"></div>
         <div><label>الاسم بالإنجليزية <i>*</i></label><input name="fullNameEn" class="ltr" required placeholder="Full legal name"></div>
         <div><label>الجنسية <i>*</i></label><input name="nationality" required></div>
         <div><label>تاريخ الميلاد <i>*</i></label><input type="date" name="dob" required></div>
@@ -443,7 +443,7 @@ form.addEventListener('submit', async e=>{
   const empty=required.filter(el=>!el.value.trim());
   if(empty.length){empty.forEach(el=>el.classList.add('bad'));return showErr('يرجى تعبئة جميع الحقول الإلزامية.');}
 
-  if(f.fullName.split(' ').length<3){form.fullName.classList.add('bad');return showErr('يرجى كتابة الاسم الكامل (ثلاثة مقاطع على الأقل) كما في الهوية.');}
+  if(f.fullName.split(' ').length<2){form.fullName.classList.add('bad');return showErr('يرجى كتابة الاسم الأول والأخير على الأقل كما في الهوية.');}
   if(norm(f.typedSig)!==f.fullName){form.typedSig.classList.add('bad');return showErr('اسم التأكيد لا يطابق الاسم الكامل.');}
   if(!/^\d{17,20}$/.test(f.discordId)){form.discordId.classList.add('bad');return showErr('معرّف ديسكورد يجب أن يكون من 17 إلى 20 رقمًا.');}
   if(!/^\S+@\S+\.\S+$/.test(f.email)){form.email.classList.add('bad');return showErr('البريد الإلكتروني غير صالح.');}
