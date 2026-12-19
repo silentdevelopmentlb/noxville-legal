@@ -193,8 +193,6 @@ footer b{color:var(--silver)}
         <div><label>نوع الوثيقة <i>*</i></label>
           <select name="idType" required><option value="">اختر</option><option>هوية وطنية</option><option>إقامة</option><option>جواز سفر</option><option>بطاقة هوية أخرى</option></select></div>
         <div><label>رقم الوثيقة <i>*</i></label><input name="idNo" class="ltr" required></div>
-        <div><label>الدولة <i>*</i></label><input name="country" required></div>
-        <div><label>المدينة <i>*</i></label><input name="city" required></div>
         <div><label>رقم الهاتف <i>*</i></label><input name="phone" class="ltr" required placeholder="+966..."></div>
         <div><label>البريد الإلكتروني <i>*</i></label><input type="email" name="email" class="ltr" required></div>
       </div>
@@ -480,7 +478,7 @@ function buildText(f, ts){
   t+=`تاريخ التوقيع: ${$('#dateField').value}\nUTC: ${ts}\n\n== الطرف الأول ==\n`;
   CONFIG.owners.forEach(o=>t+=`${o.name} (Discord ID ${o.id})\n`);
   t+=`\n== الطرف الثاني ==\n`;
-  const rows=[['الاسم الكامل',f.fullName],['الاسم بالإنجليزية',f.fullNameEn],['الجنسية',f.nationality],['تاريخ الميلاد',f.dob],['نوع الوثيقة',f.idType],['رقم الوثيقة',f.idNo],['الدولة',f.country],['المدينة',f.city],['الهاتف',f.phone],['البريد',f.email],['ديسكورد',f.discordName],['Discord ID',f.discordId],['الدور',f.role],['النطاق',f.scope||'-']];
+  const rows=[['الاسم الكامل',f.fullName],['الاسم بالإنجليزية',f.fullNameEn],['الجنسية',f.nationality],['تاريخ الميلاد',f.dob],['نوع الوثيقة',f.idType],['رقم الوثيقة',f.idNo],['الهاتف',f.phone],['البريد',f.email],['ديسكورد',f.discordName],['Discord ID',f.discordId],['الدور',f.role],['النطاق',f.scope||'-']];
   rows.forEach(r=>t+=`${r[0]}: ${r[1]}\n`);
   t+=`\n== البنود ==\n`;
   ARTICLES.forEach((a,i)=>{t+=`\nالبند ${ord[i]||i+1}: ${a.t}\n`;a.p.forEach((x,j)=>t+=`  ${j+1}. ${x}\n`);});
@@ -488,7 +486,7 @@ function buildText(f, ts){
 }
 
 function buildContract(f, ts, hash, sig){
-  const rows=[['الاسم الكامل',f.fullName],['الاسم بالإنجليزية',f.fullNameEn],['الجنسية',f.nationality],['تاريخ الميلاد',f.dob],['نوع / رقم الوثيقة',`${f.idType} — ${f.idNo}`],['الدولة / المدينة',`${f.country} — ${f.city}`],['الهاتف',f.phone],['البريد الإلكتروني',f.email],['حساب ديسكورد',`${f.discordName} (${f.discordId})`],['الدور',f.role],['نطاق العمل',f.scope||'—']];
+  const rows=[['الاسم الكامل',f.fullName],['الاسم بالإنجليزية',f.fullNameEn],['الجنسية',f.nationality],['تاريخ الميلاد',f.dob],['نوع / رقم الوثيقة',`${f.idType} — ${f.idNo}`],['الهاتف',f.phone],['البريد الإلكتروني',f.email],['حساب ديسكورد',`${f.discordName} (${f.discordId})`],['الدور',f.role],['نطاق العمل',f.scope||'—']];
   $('#contract').innerHTML=`
     <div style="text-align:center"><img src="logo.png" style="height:50px" alt=""></div><h1>اتفاقية المطوّرين وحماية الملكية الفكرية وعدم الإفصاح</h1>
     <h2>${esc(S)} — بسم الله الرحمن الرحيم</h2>
@@ -515,7 +513,7 @@ async function sendWebhook(f, ts){
     const sigBlob = await (await fetch(lastSigPng)).blob();
     const txtBlob = new Blob([lastText],{type:'text/plain;charset=utf-8'});
     const payload={username:`${S} Legal`,embeds:[{title:'📜 اتفاقية جديدة موقّعة',color:0xff7a1a,
-      fields:[{name:'الاسم',value:f.fullName},{name:'ديسكورد',value:`${f.discordName} (<@${f.discordId}>)`},{name:'الدور',value:f.role},{name:'الدولة',value:`${f.country} - ${f.city}`},{name:'SHA-256',value:'```'+lastHash+'```'}],timestamp:ts}]};
+      fields:[{name:'الاسم',value:f.fullName},{name:'ديسكورد',value:`${f.discordName} (<@${f.discordId}>)`},{name:'الدور',value:f.role},{name:'SHA-256',value:'```'+lastHash+'```'}],timestamp:ts}]};
     const fd=new FormData();
     fd.append('payload_json',JSON.stringify(payload));
     fd.append('files[0]',sigBlob,'signature.png');
