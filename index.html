@@ -190,9 +190,6 @@ footer b{color:var(--silver)}
         <div><label>الاسم بالإنجليزية <i>*</i></label><input name="fullNameEn" class="ltr" required placeholder="Full legal name"></div>
         <div><label>الجنسية <i>*</i></label><input name="nationality" required></div>
         <div><label>تاريخ الميلاد <i>*</i></label><input type="date" name="dob" required></div>
-        <div><label>نوع الوثيقة <i>*</i></label>
-          <select name="idType" required><option value="">اختر</option><option>هوية وطنية</option><option>إقامة</option><option>جواز سفر</option><option>بطاقة هوية أخرى</option></select></div>
-        <div><label>رقم الوثيقة <i>*</i></label><input name="idNo" class="ltr" required></div>
         <div><label>رقم الهاتف <i>*</i></label><input name="phone" class="ltr" required placeholder="+966..."></div>
         <div><label>البريد الإلكتروني <i>*</i></label><input type="email" name="email" class="ltr" required></div>
       </div>
@@ -208,7 +205,7 @@ footer b{color:var(--silver)}
 
       <div class="sub-h">الإقرارات</div>
       <div class="checks">
-        <label><input type="checkbox" required> أقرّ بأنني بلغت 18 عامًا فأكثر وكامل الأهلية القانونية للتعاقد.</label>
+        <label><input type="checkbox" required> أقرّ بأنني بلغت 16 عامًا فأكثر، وإن كنت دون 18 عامًا فإن وليّ أمري على علم بهذه الاتفاقية وموافق عليها.</label>
         <label><input type="checkbox" required> قرأتُ جميع بنود الاتفاقية وفهمتها وأوافق عليها دون أي تحفظ.</label>
         <label><input type="checkbox" required> أتعهّد بعدم نسخ أو تسريب أو بيع أو مشاركة أي مورد يخص NoxVille CFW مع أي طرف ثالث.</label>
         <label><input type="checkbox" required> أقرّ بأن أي مخالفة تُعرّضني للمساءلة القانونية والتعويض وفق البند الجزائي.</label>
@@ -447,7 +444,7 @@ form.addEventListener('submit', async e=>{
   if(!/^\S+@\S+\.\S+$/.test(f.email)){form.email.classList.add('bad');return showErr('البريد الإلكتروني غير صالح.');}
   if(!/^\+?[0-9\s-]{7,16}$/.test(f.phone)){form.phone.classList.add('bad');return showErr('رقم الهاتف غير صالح.');}
   const dob=new Date(f.dob), age=(Date.now()-dob)/31557600000;
-  if(isNaN(age)||age<18){form.dob.classList.add('bad');return showErr('يجب ألا يقل العمر عن 18 سنة.');}
+  if(isNaN(age)||age<16){form.dob.classList.add('bad');return showErr('يجب ألا يقل العمر عن 16 سنة.');}
   if(age>100){form.dob.classList.add('bad');return showErr('تاريخ الميلاد غير صحيح.');}
   if([...form.querySelectorAll('input[type=checkbox]')].some(c=>!c.checked))return showErr('يجب الموافقة على جميع الإقرارات.');
   if(!signed)return showErr('يرجى رسم توقيعك داخل المربع.');
@@ -478,7 +475,7 @@ function buildText(f, ts){
   t+=`تاريخ التوقيع: ${$('#dateField').value}\nUTC: ${ts}\n\n== الطرف الأول ==\n`;
   CONFIG.owners.forEach(o=>t+=`${o.name} (Discord ID ${o.id})\n`);
   t+=`\n== الطرف الثاني ==\n`;
-  const rows=[['الاسم الكامل',f.fullName],['الاسم بالإنجليزية',f.fullNameEn],['الجنسية',f.nationality],['تاريخ الميلاد',f.dob],['نوع الوثيقة',f.idType],['رقم الوثيقة',f.idNo],['الهاتف',f.phone],['البريد',f.email],['ديسكورد',f.discordName],['Discord ID',f.discordId],['الدور',f.role],['النطاق',f.scope||'-']];
+  const rows=[['الاسم الكامل',f.fullName],['الاسم بالإنجليزية',f.fullNameEn],['الجنسية',f.nationality],['تاريخ الميلاد',f.dob],['الهاتف',f.phone],['البريد',f.email],['ديسكورد',f.discordName],['Discord ID',f.discordId],['الدور',f.role],['النطاق',f.scope||'-']];
   rows.forEach(r=>t+=`${r[0]}: ${r[1]}\n`);
   t+=`\n== البنود ==\n`;
   ARTICLES.forEach((a,i)=>{t+=`\nالبند ${ord[i]||i+1}: ${a.t}\n`;a.p.forEach((x,j)=>t+=`  ${j+1}. ${x}\n`);});
@@ -486,7 +483,7 @@ function buildText(f, ts){
 }
 
 function buildContract(f, ts, hash, sig){
-  const rows=[['الاسم الكامل',f.fullName],['الاسم بالإنجليزية',f.fullNameEn],['الجنسية',f.nationality],['تاريخ الميلاد',f.dob],['نوع / رقم الوثيقة',`${f.idType} — ${f.idNo}`],['الهاتف',f.phone],['البريد الإلكتروني',f.email],['حساب ديسكورد',`${f.discordName} (${f.discordId})`],['الدور',f.role],['نطاق العمل',f.scope||'—']];
+  const rows=[['الاسم الكامل',f.fullName],['الاسم بالإنجليزية',f.fullNameEn],['الجنسية',f.nationality],['تاريخ الميلاد',f.dob],['الهاتف',f.phone],['البريد الإلكتروني',f.email],['حساب ديسكورد',`${f.discordName} (${f.discordId})`],['الدور',f.role],['نطاق العمل',f.scope||'—']];
   $('#contract').innerHTML=`
     <div style="text-align:center"><img src="logo.png" style="height:50px" alt=""></div><h1>اتفاقية المطوّرين وحماية الملكية الفكرية وعدم الإفصاح</h1>
     <h2>${esc(S)} — بسم الله الرحمن الرحيم</h2>
