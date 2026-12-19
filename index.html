@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoxVille CFW | اتفاقية المطورين والملكية الفكرية</title>
+<meta name="description" content="الاتفاقية الرسمية للمطورين والمتعاونين مع سيرفر NoxVille CFW: السرية، الملكية الفكرية، وحماية الحقوق.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:image" content="banner.jpg">
+<meta name="theme-color" content="#050506">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050506; --bg2:#0b0b0e; --card:#101014; --line:#1d1d24;
+  --txt:#d9dae0; --mut:#7b7d89; --silver:#c9ccd6; --white:#f4f5f8;
+  --acc:#e8590c; --acc2:#ff8a1f; --ok:#2e8b57; --err:#d1495b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--txt);line-height:1.9;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 500px at 80% -10%,rgba(255,110,20,.16),transparent 60%),
+             radial-gradient(700px 500px at 0% 100%,rgba(255,140,40,.07),transparent 60%)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(5,5,6,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-family:'Reem Kufi',sans-serif;font-size:20px;color:var(--white);letter-spacing:1px;direction:ltr;display:flex;align-items:center;gap:10px}
+.logo img{height:30px;width:auto;filter:drop-shadow(0 0 8px rgba(255,120,20,.5))}
+.logo b{color:var(--acc2)}
+nav ul{display:flex;gap:22px;list-style:none;font-size:14px}
+nav ul a{color:var(--mut);transition:.2s}
+nav ul a:hover{color:var(--white)}
+
+/* hero */
+.hero{padding:90px 0 70px;text-align:center;position:relative;isolation:isolate;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(banner.jpg) center/cover no-repeat;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,5,6,.55) 0%,rgba(5,5,6,.78) 70%,var(--bg) 100%)}
+.hero-logo{width:150px;height:auto;margin:0 auto 18px;display:block;filter:drop-shadow(0 0 28px rgba(255,110,20,.55))}
+.badge{display:inline-block;border:1px solid var(--line);padding:4px 16px;border-radius:99px;color:var(--mut);font-size:13px;margin-bottom:22px}
+.hero h1{font-family:'Reem Kufi',sans-serif;font-size:clamp(38px,8vw,76px);color:var(--white);line-height:1.2;direction:ltr;letter-spacing:2px}
+.hero h1 span{color:var(--acc2);text-shadow:0 0 30px rgba(255,120,20,.45)}
+.hero h2{font-weight:300;font-size:clamp(17px,3vw,24px);color:var(--silver);margin-top:10px}
+.hero p{max-width:640px;margin:22px auto 0;color:var(--mut)}
+.btns{margin-top:34px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 28px;border-radius:8px;font-weight:600;font-size:15px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--white);font-family:inherit;transition:.2s}
+.btn:hover{border-color:var(--silver);transform:translateY(-1px)}
+.btn.pri{background:linear-gradient(135deg,#ff8a1f,#e8590c);border-color:#ff8a1f;color:#fff}
+.btn.pri:hover{filter:brightness(1.12);box-shadow:0 0 22px rgba(255,120,20,.35)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+section{padding:60px 0}
+.sec-title{font-size:28px;font-weight:700;color:var(--white);margin-bottom:6px}
+.sec-sub{color:var(--mut);margin-bottom:30px;font-size:15px}
+.sec-title::after{content:"";display:block;width:46px;height:2px;background:var(--acc2);margin-top:8px}
+
+/* owners */
+.owners{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.owner{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:14px;padding:28px;text-align:center;position:relative;overflow:hidden;transition:.25s}
+.owner:hover{border-color:#3a3a46;transform:translateY(-3px)}
+.owner::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--acc2),transparent)}
+.avatar{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-family:'Reem Kufi',sans-serif;font-size:36px;color:var(--white);background:radial-gradient(circle at 30% 30%,#2a2a33,#0a0a0d);border:1px solid #5a3a22;box-shadow:0 0 30px rgba(255,120,20,.28)}
+.owner h3{font-family:'Reem Kufi',sans-serif;font-size:26px;color:var(--white);direction:ltr}
+.owner .role{color:var(--mut);font-size:14px;margin-bottom:14px}
+.owner .id{font-size:12px;color:var(--mut);direction:ltr;margin-bottom:16px;word-break:break-all}
+.discord{display:inline-flex;align-items:center;gap:8px;padding:9px 22px;border-radius:8px;background:#5865F2;color:#fff;font-weight:600;font-size:14px;transition:.2s}
+.discord:hover{background:#4752c4}
+.discord svg{width:18px;height:18px;fill:#fff}
+
+/* terms */
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.toc a{font-size:12.5px;padding:4px 12px;border:1px solid var(--line);border-radius:99px;color:var(--mut);transition:.2s}
+.toc a:hover{color:var(--white);border-color:var(--silver)}
+.article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin-bottom:14px}
+.article h3{color:var(--white);font-size:18px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.article h3 em{font-style:normal;font-family:'Reem Kufi',sans-serif;background:var(--acc);color:#fff;border-radius:6px;padding:0 10px;font-size:14px;line-height:26px}
+.article ol{padding-inline-start:22px;color:var(--txt);font-size:15px}
+.article li{margin-bottom:6px}
+.article li::marker{color:var(--acc2)}
+.notice{border:1px dashed #3a3a46;border-radius:10px;padding:14px 18px;color:var(--mut);font-size:13.5px;margin-top:20px}
+
+/* form */
+.form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+label{display:block;font-size:13.5px;color:var(--silver);margin-bottom:4px}
+label i{color:var(--acc2);font-style:normal}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--white);padding:11px 13px;border-radius:8px;font-family:inherit;font-size:14.5px;outline:none;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--acc2)}
+input.bad{border-color:var(--err)}
+.ltr{direction:ltr;text-align:left}
+.sub-h{margin:26px 0 12px;color:var(--white);font-weight:600;font-size:16px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.checks label{display:flex;gap:10px;align-items:flex-start;color:var(--txt);font-size:14px;margin-bottom:10px;cursor:pointer}
+.checks input{width:18px;height:18px;margin-top:5px;accent-color:var(--acc2);flex:none}
+.sigbox{border:1px solid var(--line);border-radius:10px;background:#fff;position:relative;touch-action:none}
+.sigbox canvas{width:100%;height:170px;display:block;cursor:crosshair}
+.sigbox span{position:absolute;top:8px;inset-inline-start:12px;color:#aaa;font-size:12px;pointer-events:none}
+.sigtools{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;color:var(--mut)}
+.sigtools button{background:none;border:none;color:var(--silver);cursor:pointer;font-family:inherit}
+.msg{margin-top:16px;padding:12px 16px;border-radius:8px;font-size:14px;display:none}
+.msg.err{display:block;background:rgba(209,73,91,.1);border:1px solid var(--err);color:#ff9aa8}
+.msg.ok{display:block;background:rgba(46,139,87,.1);border:1px solid var(--ok);color:#8be0b0}
+.result{display:none;margin-top:22px}
+.result .ref{direction:ltr;font-family:monospace;font-size:12px;word-break:break-all;color:var(--silver);background:var(--bg);padding:10px;border-radius:8px;border:1px solid var(--line)}
+
+footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:var(--mut);font-size:13px;margin-top:30px}
+footer b{color:var(--silver)}
+
+/* print contract */
+#contract{display:none}
+@media print{
+  body{background:#fff;color:#000}
+  body::before,nav,.hero,section,footer{display:none!important}
+  #contract{display:block!important;direction:rtl;font-family:'Cairo',sans-serif;color:#000;padding:0;line-height:1.8;font-size:12.5px}
+  #contract h1{text-align:center;font-size:22px;margin-bottom:2px}
+  #contract h2{text-align:center;font-size:14px;font-weight:400;margin-bottom:14px}
+  #contract h3{font-size:14px;margin:12px 0 4px;border-bottom:1px solid #999}
+  #contract table{width:100%;border-collapse:collapse;margin:8px 0}
+  #contract td{border:1px solid #888;padding:4px 8px;font-size:12px}
+  #contract td:first-child{width:30%;background:#eee;font-weight:700}
+  #contract .sigimg{height:80px;border:1px solid #888;margin-top:6px}
+  #contract .hash{direction:ltr;font-family:monospace;font-size:10px;word-break:break-all}
+  .article-p{page-break-inside:avoid}
+}
+@media(max-width:640px){nav ul{display:none}.form{padding:20px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo"><img src="logo.png" alt="NV"><span>NOX<b>VILLE</b> CFW</span></a>
+    <ul>
+      <li><a href="#owners">الإدارة</a></li>
+      <li><a href="#terms">البنود</a></li>
+      <li><a href="#sign">التوقيع</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <img class="hero-logo" src="logo.png" alt="NoxVille CFW logo">
+    <div class="badge">وثيقة قانونية رسمية • سرّية</div>
+    <h1>NOX<span>VILLE</span> CFW</h1>
+    <h2>اتفاقية المطوّرين وحماية الملكية الفكرية وعدم الإفصاح</h2>
+    <p>كل مطوّر أو متعاون أو مشرف يطّلع على أي من موارد السيرفر ملزَم بقراءة هذه الاتفاقية والتوقيع عليها بالاسم الكامل قبل منحه أي صلاحية.</p>
+    <div class="btns">
+      <a href="#terms" class="btn">قراءة البنود</a>
+      <a href="#sign" class="btn pri">توقيع الاتفاقية</a>
+      <a href="https://discord.gg/NVCFW" target="_blank" rel="noopener noreferrer" class="btn">سيرفر الديسكورد</a>
+    </div>
+  </div>
+</header>
+
+<section id="owners">
+  <div class="wrap">
+    <h2 class="sec-title">مالكو السيرفر</h2>
+    <p class="sec-sub">الجهة المخوّلة بإبرام هذه الاتفاقية وإنفاذها. للتواصل أو التحقق من صحة أي توقيع تواصل مع المالكين مباشرة.</p>
+    <div class="owners" id="ownersGrid"></div>
+  </div>
+</section>
+
+<section id="terms">
+  <div class="wrap">
+    <h2 class="sec-title">بنود الاتفاقية</h2>
+    <p class="sec-sub">يُعدّ التوقيع في هذه الصفحة إقرارًا بقراءة جميع البنود التالية وفهمها والموافقة عليها.</p>
+    <div class="toc" id="toc"></div>
+    <div id="articles"></div>
+    <div class="notice">⚖️ هذه الصيغة نموذج استرشادي مبني على الأنظمة السعودية ذات الصلة (نظام المعاملات المدنية، نظام التعاملات الإلكترونية، نظام حماية حقوق المؤلف، نظام مكافحة الجرائم المعلوماتية، ونظام حماية البيانات الشخصية). يُنصح بعرضها على محامٍ مرخّص قبل الاعتماد عليها في أي نزاع.</div>
+  </div>
+</section>
+
+<section id="sign">
+  <div class="wrap">
+    <h2 class="sec-title">نموذج التوقيع</h2>
+    <p class="sec-sub">أدخل بياناتك الحقيقية كما في هويتك الرسمية. أي بيانات غير صحيحة تُبطل الاتفاقية وتُحمّل الموقّع المسؤولية.</p>
+
+    <form class="form" id="form" novalidate autocomplete="off">
+      <div class="sub-h" style="margin-top:0">البيانات الشخصية</div>
+      <div class="grid">
+        <div><label>الاسم الرباعي الكامل (كما في الهوية) <i>*</i></label><input name="fullName" required placeholder="الاسم الأول – الأب – الجد – العائلة"></div>
+        <div><label>الاسم بالإنجليزية <i>*</i></label><input name="fullNameEn" class="ltr" required placeholder="Full legal name"></div>
+        <div><label>الجنسية <i>*</i></label><input name="nationality" required></div>
+        <div><label>تاريخ الميلاد <i>*</i></label><input type="date" name="dob" required></div>
+        <div><label>نوع الوثيقة <i>*</i></label>
+          <select name="idType" required><option value="">اختر</option><option>هوية وطنية</option><option>إقامة</option><option>جواز سفر</option><option>بطاقة هوية أخرى</option></select></div>
+        <div><label>رقم الوثيقة <i>*</i></label><input name="idNo" class="ltr" required></div>
+        <div><label>الدولة <i>*</i></label><input name="country" required></div>
+        <div><label>المدينة <i>*</i></label><input name="city" required></div>
+        <div><label>رقم الهاتف <i>*</i></label><input name="phone" class="ltr" required placeholder="+966..."></div>
+        <div><label>البريد الإلكتروني <i>*</i></label><input type="email" name="email" class="ltr" required></div>
+      </div>
+
+      <div class="sub-h">بيانات ديسكورد والدور</div>
+      <div class="grid">
+        <div><label>اسم مستخدم ديسكورد <i>*</i></label><input name="discordName" class="ltr" required></div>
+        <div><label>معرّف ديسكورد (ID) <i>*</i></label><input name="discordId" class="ltr" required inputmode="numeric" placeholder="17–20 رقم"></div>
+        <div><label>الدور في السيرفر <i>*</i></label>
+          <select name="role" required><option value="">اختر</option><option>مطوّر سكربتات</option><option>مطوّر واجهات (UI/NUI)</option><option>مصمم خرائط / MLO</option><option>مصمم نماذج / مركبات / ملابس</option><option>مدير سيرفر / إداري</option><option>مشرف / دعم فني</option><option>أخرى</option></select></div>
+        <div><label>وصف الأعمال / الموارد التي سيصل إليها</label><input name="scope" placeholder="مثال: سكربت الوظائف + نظام العصابات"></div>
+      </div>
+
+      <div class="sub-h">الإقرارات</div>
+      <div class="checks">
+        <label><input type="checkbox" required> أقرّ بأنني بلغت 18 عامًا فأكثر وكامل الأهلية القانونية للتعاقد.</label>
+        <label><input type="checkbox" required> قرأتُ جميع بنود الاتفاقية وفهمتها وأوافق عليها دون أي تحفظ.</label>
+        <label><input type="checkbox" required> أتعهّد بعدم نسخ أو تسريب أو بيع أو مشاركة أي مورد يخص NoxVille CFW مع أي طرف ثالث.</label>
+        <label><input type="checkbox" required> أقرّ بأن أي مخالفة تُعرّضني للمساءلة القانونية والتعويض وفق البند الجزائي.</label>
+        <label><input type="checkbox" required> أوافق على أن توقيعي الإلكتروني هنا له حجية التوقيع الخطي وفق نظام التعاملات الإلكترونية.</label>
+      </div>
+
+      <div class="sub-h">التوقيع</div>
+      <div class="grid">
+        <div><label>اكتب اسمك الكامل مرة أخرى للتأكيد <i>*</i></label><input name="typedSig" required></div>
+        <div><label>تاريخ التوقيع</label><input id="dateField" readonly></div>
+      </div>
+      <div style="margin-top:14px">
+        <label>ارسم توقيعك بالماوس أو الإصبع <i>*</i></label>
+        <div class="sigbox"><canvas id="sig"></canvas><span>وقّع هنا</span></div>
+        <div class="sigtools"><span id="sigState">لم يتم التوقيع بعد</span><button type="button" id="clearSig">مسح التوقيع</button></div>
+      </div>
+
+      <div class="msg" id="msg"></div>
+      <div class="btns" style="justify-content:flex-start;margin-top:22px">
+        <button class="btn pri" type="submit" id="submitBtn">توقيع واعتماد الاتفاقية</button>
+      </div>
+    </form>
+
+    <div class="result" id="result">
+      <div class="msg ok" style="display:block">تم توقيع الاتفاقية بنجاح. احفظ نسخة PDF وأرسلها إلى مالكي السيرفر عبر ديسكورد لاعتمادها.</div>
+      <div class="sub-h">الرقم المرجعي (بصمة SHA-256)</div>
+      <div class="ref" id="refHash"></div>
+      <div class="btns" style="justify-content:flex-start;margin-top:16px">
+        <button class="btn pri" id="pdfBtn" type="button">حفظ كملف PDF / طباعة</button>
+        <button class="btn" id="txtBtn" type="button">تنزيل نسخة نصية</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="logo.png" alt="" style="height:38px;margin-bottom:10px;opacity:.9">
+    <p>© <span id="yr"></span> <b>NoxVille CFW</b> — جميع الحقوق محفوظة. يُحظر النسخ أو إعادة النشر دون إذن كتابي.</p>
+    <p style="margin-top:6px">هذه الصفحة وثيقة تعاقدية. إساءة استخدامها أو تزوير أي توقيع يُعدّ جريمة معلوماتية.</p>
+  </div>
+</footer>
+
+<!-- Printable contract -->
+<div id="contract"></div>
+
+<script>
+/* ============================================================
+   الإعدادات — عدّل هنا فقط
+   ============================================================ */
+const CONFIG = {
+  serverName: "NoxVille CFW",
+  owners: [
+    { name: "Silent", role: "مالك السيرفر", id: "986237451943166013",  url: "https://discord.com/users/986237451943166013" },
+    { name: "Dark",   role: "مالك السيرفر", id: "1101582759572537465", url: "https://discord.com/users/1101582759572537465" }
+  ],
+  // الشرط الجزائي: اكتب مبلغًا (مثال "50,000 ريال سعودي") أو اتركه فارغًا ليكون التعويض بقدر الضرر الفعلي
+  penaltyAmount: "",
+  // المحكمة المختصة
+  court: "المحاكم المختصة في مدينة الرياض – المملكة العربية السعودية",
+  // سنوات استمرار السرية بعد انتهاء العلاقة
+  confidentialityYears: 5,
+  // اختياري: رابط ويب-هوك ديسكورد لاستلام العقود المُوقَّعة تلقائيًا.
+  // تنبيه: الرابط سيكون ظاهرًا لأي شخص يفتح كود الصفحة في GitHub. اتركه فارغًا إن لم تكن متأكدًا.
+  webhookUrl: ""
+};
+
+/* ============================================================
+   البنود
+   ============================================================ */
+const S = CONFIG.serverName;
+const penalty = CONFIG.penaltyAmount
+  ? `يلتزم الطرف الثاني بدفع مبلغ ${CONFIG.penaltyAmount} للطرف الأول كتعويض اتفاقي عن كل مخالفة لأحكام السرية أو الملكية الفكرية، دون الإخلال بحق الطرف الأول في المطالبة بتعويض أكبر إذا ثبت أن الضرر الفعلي يتجاوز ذلك المبلغ.`
+  : `يلتزم الطرف الثاني بتعويض الطرف الأول عن كامل الضرر المباشر وغير المباشر الذي يلحق به نتيجة أي مخالفة لأحكام السرية أو الملكية الفكرية، بما في ذلك الأرباح الفائتة وتكاليف إعادة التطوير وأتعاب المحاماة.`;
+
+const ARTICLES = [
+ {t:"التعريفات", p:[
+  `«الطرف الأول»: مالكو سيرفر ${S} المذكورة أسماؤهم في هذه الصفحة، ومن يمثّلهم رسميًا.`,
+  `«الطرف الثاني»: الشخص الموقّع على هذه الاتفاقية (مطوّر، مصمم، إداري، مشرف، أو أي متعاون).`,
+  `«الموارد»: كل ما يخص السيرفر من سكربتات، أكواد مصدرية، قواعد بيانات، ملفات إعدادات، خرائط وMLO، نماذج ثلاثية الأبعاد، مركبات، ملابس، واجهات (UI/NUI)، تصاميم، صوتيات، لوحات تحكم، مفاتيح وتراخيص، وأي ملفات أو تقنيات غير معلنة للعامة.`,
+  `«المعلومات السرية»: الموارد، وبيانات اللاعبين والإداريين، والمحادثات الداخلية، وخطط التطوير، والبنية التقنية للسيرفر، وأي معلومة لم يُصرَّح بنشرها كتابةً.`
+ ]},
+ {t:"موضوع الاتفاقية", p:[
+  `تنظّم هذه الاتفاقية علاقة الطرف الثاني بسيرفر ${S} وما يُمنح له من صلاحيات أو اطلاع على الموارد والمعلومات السرية.`,
+  `لا تُنشئ هذه الاتفاقية علاقة عمل أو شراكة أو وكالة، ولا تمنح الطرف الثاني أي حق في ملكية السيرفر أو أرباحه ما لم يُتفق على ذلك كتابةً.`,
+  `يُمنح الطرف الثاني ترخيصًا محدودًا وغير حصري وغير قابل للتنازل أو الترخيص من الباطن لاستخدام الموارد داخل نطاق مهمته فقط.`
+ ]},
+ {t:"الملكية الفكرية", p:[
+  `تؤول إلى الطرف الأول جميع حقوق الملكية الفكرية في كل عمل ينجزه الطرف الثاني للسيرفر أو بتكليف منه، وتشمل حقوق الاستغلال المالي والتعديل والنشر، وذلك وفق نظام حماية حقوق المؤلف في المملكة العربية السعودية.`,
+  `يحتفظ الطرف الثاني بملكية أدواته ومكتباته العامة السابقة لهذه الاتفاقية، بشرط أن يُفصح عنها كتابةً قبل استخدامها، وأن يمنح الطرف الأول ترخيصًا دائمًا بالاستخدام ضمن السيرفر.`,
+  `يحق للطرف الأول تعديل الموارد أو الاستغناء عنها أو إعادة توظيفها دون الرجوع للطرف الثاني.`,
+  `لا يجوز للطرف الثاني الاحتفاظ بنسخ من الموارد بعد انتهاء العلاقة، ويلتزم بحذف جميع النسخ وتسليم ما بحوزته خلال (48) ساعة من الطلب.`
+ ]},
+ {t:"السرية وعدم الإفصاح", p:[
+  `يلتزم الطرف الثاني بالحفاظ على سرية المعلومات السرية وعدم الكشف عنها لأي شخص أو جهة، سواء كانت سيرفرًا آخر أو مجتمعًا أو صديقًا أو مطوّرًا مستقلًا.`,
+  `يشمل الحظر النشر على ديسكورد أو تيليجرام أو GitHub أو أي منصة، ومشاركة الشاشة، وتصوير أو تسجيل الأكواد والإعدادات.`,
+  `يستمر هذا الالتزام طوال مدة الاتفاقية وبعد انتهائها لمدة (${CONFIG.confidentialityYears}) سنوات، وتبقى السرية مستمرة دون حد زمني فيما يخص الأكواد المصدرية وقواعد البيانات.`,
+  `يُستثنى من ذلك ما أصبح علنيًا بإرادة الطرف الأول، أو ما أُلزم الطرف الثاني بالإفصاح عنه بموجب أمر قضائي أو نظامي، على أن يُخطر الطرف الأول فورًا قبل الإفصاح متى أمكن.`
+ ]},
+ {t:"حظر النسخ والتسريب وإعادة البيع", p:[
+  `يُحظر على الطرف الثاني نسخ الموارد أو تفريغها (Decompile/Deobfuscate) أو فك تشفيرها أو تجاوز أي حماية أو Escrow.`,
+  `يُحظر بيع الموارد أو تأجيرها أو إهداؤها أو تسريبها أو إعادة استخدامها في أي سيرفر أو مشروع آخر، مجانًا أو بمقابل.`,
+  `يُحظر تحويل جزء من الموارد أو نظامها المنطقي إلى عمل مشابه (Reskin / Rewrite) بقصد الالتفاف على هذا البند.`,
+  `يُحظر الاحتفاظ بنسخ احتياطية شخصية للموارد خارج البيئات التي يحددها الطرف الأول.`
+ ]},
+ {t:"الصلاحيات والأمن التقني", p:[
+  `يستخدم الطرف الثاني الصلاحيات الممنوحة له في حدود مهمته فقط، ولا يجوز له مشاركة حسابه أو مفاتيحه أو توكناته مع أي شخص.`,
+  `يُحظر زرع أي أبواب خلفية (Backdoors) أو أكواد خبيثة أو أدوات تتبع أو سرقة بيانات أو استغلال ثغرات داخل السيرفر.`,
+  `يُحظر استخدام أي مورد مسروق أو مسرَّب أو مخالف لرخصته أو لشروط Cfx.re وRockstar Games. ويتحمل الطرف الثاني المسؤولية عما يسلّمه من أعمال.`,
+  `يحق للطرف الأول سحب أي صلاحية أو إيقاف أي حساب في أي وقت ودون إنذار مسبق عند الاشتباه بمخالفة.`,
+  `يلتزم الطرف الثاني بإبلاغ الطرف الأول فورًا عند علمه بأي تسريب أو اختراق.`
+ ]},
+ {t:"حماية بيانات اللاعبين", p:[
+  `يلتزم الطرف الثاني بعدم الاطلاع على البيانات الشخصية للاعبين (معرّفات، عناوين IP، محادثات، سجلات مالية) إلا بالقدر اللازم لمهمته، وعدم نسخها أو استخدامها لغرض آخر، وفق نظام حماية البيانات الشخصية.`,
+  `يُحظر بيع بيانات اللاعبين أو مشاركتها أو استخدامها لاستهدافهم أو التحرش بهم.`
+ ]},
+ {t:"التزامات الطرف الثاني", p:[
+  `تنفيذ المهام بإتقان وأمانة وفي المواعيد المتفق عليها، وإبلاغ الطرف الأول بأي تأخير.`,
+  `تسليم الأعمال خالية من الأكواد الخبيثة ومن أي انتهاك لحقوق الغير، وتقديم الدعم لإصلاح الأخطاء ضمن المدة المتفق عليها.`,
+  `الامتناع عن الإساءة لسمعة السيرفر أو مالكيه أو فريقه علنًا أو بنشر معلومات كاذبة أو مضللة.`,
+  `عدم قبول أي مقابل من طرف ثالث لقاء إفشاء معلومات تخص السيرفر.`
+ ]},
+ {t:"المقابل المالي", p:[
+  `أي أجر أو مكافأة تُحدَّد باتفاق كتابي مستقل (رسالة موثّقة على ديسكورد تُعدّ كتابةً). وفي غيابه يُعدّ العمل تطوعيًا ولا يترتب عليه أي التزام مالي.`,
+  `لا يُعدّ المقابل المالي شرطًا لسريان أحكام السرية والملكية الفكرية، ولا يجوز حبس الموارد أو الاحتفاظ بها عند وجود نزاع مالي، ويُحال النزاع إلى البند الخاص بالاختصاص.`
+ ]},
+ {t:"مدة الاتفاقية والإنهاء", p:[
+  `تسري الاتفاقية من تاريخ التوقيع وتستمر ما دام للطرف الثاني صلاحية أو اطلاع على الموارد.`,
+  `يحق للطرف الأول إنهاء الاتفاقية وسحب الصلاحيات في أي وقت. ويحق للطرف الثاني إنهاءها بإشعار مكتوب قبل (7) أيام مع تسليم ما بعهدته.`,
+  `تبقى أحكام السرية والملكية الفكرية والجزاءات سارية بعد الإنهاء.`
+ ]},
+ {t:"الجزاءات والتعويض", p:[
+  `عند أي مخالفة يحق للطرف الأول فورًا: إيقاف الصلاحيات، وإزالة الطرف الثاني من جميع قنوات السيرفر، وإدراجه في سجل المحظورين داخليًا، وطلب حذف المحتوى المسرَّب من أي منصة، واتخاذ الإجراءات النظامية.`,
+  penalty,
+  `يتحمل الطرف الثاني تكاليف التقاضي وأتعاب المحاماة المترتبة على المخالفة متى حُكم بثبوتها.`,
+  `يحق للطرف الأول طلب الأمر القضائي المستعجل بوقف المخالفة أو الحجز التحفظي دون انتظار الفصل في أصل النزاع.`,
+  `قد تشكّل بعض المخالفات (كالاختراق، أو الدخول غير المشروع، أو التشهير، أو إفشاء البيانات) جرائم معلوماتية وفق نظام مكافحة الجرائم المعلوماتية، ولا يمنع هذا البند من اللجوء إلى الجهات المختصة.`
+ ]},
+ {t:"حدود المسؤولية", p:[
+  `يقدّم الطرف الأول الموارد والصلاحيات «كما هي» دون ضمان استمرارية السيرفر أو عائداته، ولا يتحمل مسؤولية أي خسارة غير مباشرة للطرف الثاني.`,
+  `السيرفر مشروع مستقل وغير تابع أو مدعوم من Rockstar Games أو Take-Two أو Cfx.re.`,
+  `يتحمل الطرف الثاني مسؤولية أي مطالبة من الغير ناتجة عن أعمال سلّمها تنتهك حقوقهم، ويلتزم بتعويض الطرف الأول عنها.`
+ ]},
+ {t:"التوقيع الإلكتروني والإثبات", p:[
+  `يُقرّ الطرفان بأن التوقيع الإلكتروني والبيانات الموقّعة هنا لها ذات حجية التوقيع الخطي والمحرر الكتابي وفق نظام التعاملات الإلكترونية في المملكة العربية السعودية.`,
+  `يُعدّ الرقم المرجعي (SHA-256) ووقت التوقيع وسجلات ديسكورد وسجلات الخوادم وسائل إثبات معتمدة بين الطرفين.`,
+  `تنشأ الاتفاقية صحيحة وملزمة متى وُقّعت بيانات صحيحة، وتُعدّ البيانات المزوّرة أو المنتحلة سببًا لبطلان التوقيع ومساءلة صاحبه.`
+ ]},
+ {t:"القانون الواجب التطبيق والاختصاص", p:[
+  `تخضع هذه الاتفاقية وتُفسَّر وفقًا لأنظمة المملكة العربية السعودية وأحكام الشريعة الإسلامية.`,
+  `يسعى الطرفان لحل أي خلاف وديًا خلال (14) يومًا من تاريخ الإخطار الكتابي، وعند تعذر ذلك يكون الاختصاص لـ ${CONFIG.court}.`,
+  `يجوز للطرف الأول رفع الدعوى أمام محكمة موطن الطرف الثاني إن اقتضت مصلحة الإنفاذ ذلك.`
+ ]},
+ {t:"أحكام عامة", p:[
+  `تمثّل هذه الاتفاقية الاتفاق الكامل بين الطرفين، ولا يُعدّل أي بند فيها إلا بكتابة موثّقة من الطرف الأول.`,
+  `إذا ثبت بطلان بند فلا يؤثر ذلك في صحة بقية البنود.`,
+  `تسري نسخة الاتفاقية العربية عند أي اختلاف في الترجمة.`,
+  `عنوان الطرف الثاني للمراسلات هو البريد وحساب ديسكورد المدخلان في النموذج، وتُعدّ المراسلات إليهما إخطارًا نظاميًا.`
+ ]}
+];
+const ord = ["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر","الثالث عشر","الرابع عشر","الخامس عشر","السادس عشر","السابع عشر"];
+
+/* ============================================================
+   الرسم
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#yr').textContent = new Date().getFullYear();
+
+const discordSvg = '<svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.5a18.3 18.3 0 0 0-6.4 0L8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9 0 13.5.3 18a19.9 19.9 0 0 0 6 3l.8-1.4a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a13 13 0 0 1-2 1l.8 1.4a19.8 19.8 0 0 0 6-3c.4-5.2-.7-9.7-3.8-13.6ZM8.3 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7.4 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>';
+
+$('#ownersGrid').innerHTML = CONFIG.owners.map(o => `
+  <div class="owner">
+    <div class="avatar">${esc(o.name[0])}</div>
+    <h3>${esc(o.name)}</h3>
+    <div class="role">${esc(o.role)} — ${esc(S)}</div>
+    <div class="id">Discord ID: ${esc(o.id)}</div>
+    <a class="discord" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">${discordSvg} تواصل على ديسكورد</a>
+  </div>`).join('');
+
+$('#toc').innerHTML = ARTICLES.map((a,i)=>`<a href="#art${i+1}">${i+1}. ${esc(a.t)}</a>`).join('');
+$('#articles').innerHTML = ARTICLES.map((a,i)=>`
+  <div class="article" id="art${i+1}">
+    <h3><em>البند ${ord[i]||i+1}</em>${esc(a.t)}</h3>
+    <ol>${a.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+  </div>`).join('');
+
+/* تاريخ */
+const now = new Date();
+const gDate = now.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{year:'numeric',month:'long',day:'numeric'});
+const hDate = now.toLocaleDateString('ar-SA-u-ca-islamic-umalqura-nu-latn',{year:'numeric',month:'long',day:'numeric'});
+$('#dateField').value = `${gDate} م — ${hDate} هـ`;
+
+/* توقيع بالرسم */
+const cv = $('#sig'), ctx = cv.getContext('2d');
+let drawing=false, signed=false;
+function fit(){
+  const r = cv.getBoundingClientRect(), d = window.devicePixelRatio||1;
+  const keep = signed ? cv.toDataURL() : null;
+  cv.width = r.width*d; cv.height = r.height*d;
+  ctx.setTransform(d,0,0,d,0,0);
+  ctx.lineWidth=2.2; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#0a0a12';
+  if(keep){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0,r.width,r.height);im.src=keep;}
+}
+fit(); addEventListener('resize',fit);
+const pos = e => {const r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};
+cv.addEventListener('pointerdown',e=>{drawing=true;cv.setPointerCapture(e.pointerId);const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();signed=true;$('#sigState').textContent='تم التوقيع ✓';});
+['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>{drawing=false;}));
+$('#clearSig').onclick=()=>{ctx.clearRect(0,0,cv.width,cv.height);signed=false;$('#sigState').textContent='لم يتم التوقيع بعد';};
+
+/* ============================================================
+   التحقق والتوقيع
+   ============================================================ */
+const form = $('#form'), msg = $('#msg');
+const norm = s => s.replace(/\s+/g,' ').trim();
+let lastData=null, lastText='', lastSigPng=null, lastHash='';
+
+function showErr(t){msg.className='msg err';msg.textContent=t;msg.scrollIntoView({behavior:'smooth',block:'center'});}
+
+form.addEventListener('submit', async e=>{
+  e.preventDefault();
+  form.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
+  const f = Object.fromEntries(new FormData(form).entries());
+  for(const k in f) f[k]=norm(String(f[k]));
+
+  const required=[...form.querySelectorAll('input[required]:not([type=checkbox]),select[required]')];
+  const empty=required.filter(el=>!el.value.trim());
+  if(empty.length){empty.forEach(el=>el.classList.add('bad'));return showErr('يرجى تعبئة جميع الحقول الإلزامية.');}
+
+  if(f.fullName.split(' ').length<3){form.fullName.classList.add('bad');return showErr('يرجى كتابة الاسم الكامل (ثلاثة مقاطع على الأقل) كما في الهوية.');}
+  if(norm(f.typedSig)!==f.fullName){form.typedSig.classList.add('bad');return showErr('اسم التأكيد لا يطابق الاسم الكامل.');}
+  if(!/^\d{17,20}$/.test(f.discordId)){form.discordId.classList.add('bad');return showErr('معرّف ديسكورد يجب أن يكون من 17 إلى 20 رقمًا.');}
+  if(!/^\S+@\S+\.\S+$/.test(f.email)){form.email.classList.add('bad');return showErr('البريد الإلكتروني غير صالح.');}
+  if(!/^\+?[0-9\s-]{7,16}$/.test(f.phone)){form.phone.classList.add('bad');return showErr('رقم الهاتف غير صالح.');}
+  const dob=new Date(f.dob), age=(Date.now()-dob)/31557600000;
+  if(isNaN(age)||age<18){form.dob.classList.add('bad');return showErr('يجب ألا يقل العمر عن 18 سنة.');}
+  if(age>100){form.dob.classList.add('bad');return showErr('تاريخ الميلاد غير صحيح.');}
+  if([...form.querySelectorAll('input[type=checkbox]')].some(c=>!c.checked))return showErr('يجب الموافقة على جميع الإقرارات.');
+  if(!signed)return showErr('يرجى رسم توقيعك داخل المربع.');
+
+  msg.className='msg';
+  const btn=$('#submitBtn'); btn.disabled=true; btn.textContent='جارٍ الاعتماد...';
+
+  const ts = now.toISOString();
+  const text = buildText(f, ts);
+  lastSigPng = cv.toDataURL('image/png');
+  const hashSrc = text + '|' + lastSigPng.length + '|' + ts;
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(hashSrc));
+  lastHash = [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  lastData=f; lastText = text + `\nSHA-256: ${lastHash}\n`;
+
+  buildContract(f, ts, lastHash, lastSigPng);
+  $('#refHash').textContent = lastHash;
+  $('#result').style.display='block';
+  $('#result').scrollIntoView({behavior:'smooth'});
+
+  if(CONFIG.webhookUrl) sendWebhook(f, ts);
+
+  btn.textContent='تم التوقيع';
+});
+
+function buildText(f, ts){
+  let t=`اتفاقية المطوّرين وحماية الملكية الفكرية — ${S}\n`;
+  t+=`تاريخ التوقيع: ${$('#dateField').value}\nUTC: ${ts}\n\n== الطرف الأول ==\n`;
+  CONFIG.owners.forEach(o=>t+=`${o.name} (Discord ID ${o.id})\n`);
+  t+=`\n== الطرف الثاني ==\n`;
+  const rows=[['الاسم الكامل',f.fullName],['الاسم بالإنجليزية',f.fullNameEn],['الجنسية',f.nationality],['تاريخ الميلاد',f.dob],['نوع الوثيقة',f.idType],['رقم الوثيقة',f.idNo],['الدولة',f.country],['المدينة',f.city],['الهاتف',f.phone],['البريد',f.email],['ديسكورد',f.discordName],['Discord ID',f.discordId],['الدور',f.role],['النطاق',f.scope||'-']];
+  rows.forEach(r=>t+=`${r[0]}: ${r[1]}\n`);
+  t+=`\n== البنود ==\n`;
+  ARTICLES.forEach((a,i)=>{t+=`\nالبند ${ord[i]||i+1}: ${a.t}\n`;a.p.forEach((x,j)=>t+=`  ${j+1}. ${x}\n`);});
+  return t;
+}
+
+function buildContract(f, ts, hash, sig){
+  const rows=[['الاسم الكامل',f.fullName],['الاسم بالإنجليزية',f.fullNameEn],['الجنسية',f.nationality],['تاريخ الميلاد',f.dob],['نوع / رقم الوثيقة',`${f.idType} — ${f.idNo}`],['الدولة / المدينة',`${f.country} — ${f.city}`],['الهاتف',f.phone],['البريد الإلكتروني',f.email],['حساب ديسكورد',`${f.discordName} (${f.discordId})`],['الدور',f.role],['نطاق العمل',f.scope||'—']];
+  $('#contract').innerHTML=`
+    <div style="text-align:center"><img src="logo.png" style="height:50px" alt=""></div><h1>اتفاقية المطوّرين وحماية الملكية الفكرية وعدم الإفصاح</h1>
+    <h2>${esc(S)} — بسم الله الرحمن الرحيم</h2>
+    <p>أُبرمت هذه الاتفاقية بتاريخ <b>${esc($('#dateField').value)}</b> بين كل من:</p>
+    <h3>الطرف الأول (مالكو السيرفر)</h3>
+    <table>${CONFIG.owners.map(o=>`<tr><td>${esc(o.name)}</td><td dir="ltr" style="text-align:right">Discord ID: ${esc(o.id)}</td></tr>`).join('')}</table>
+    <h3>الطرف الثاني (الموقّع)</h3>
+    <table>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>
+    ${ARTICLES.map((a,i)=>`<div class="article-p"><h3>البند ${ord[i]||i+1}: ${esc(a.t)}</h3>${a.p.map((x,j)=>`<div>${j+1}. ${esc(x)}</div>`).join('')}</div>`).join('')}
+    <h3>الإقرار والتوقيع</h3>
+    <p>أقرّ أنا الموقّع أدناه بأنني قرأت الاتفاقية وفهمتها ووافقت على جميع بنودها، وأن توقيعي الإلكتروني له حجية التوقيع الخطي.</p>
+    <table><tr><td>الاسم</td><td>${esc(f.fullName)}</td></tr><tr><td>التوقيع</td><td><img class="sigimg" src="${sig}" alt=""></td></tr><tr><td>التاريخ</td><td>${esc($('#dateField').value)}</td></tr></table>
+    <p class="hash">UTC: ${esc(ts)}<br>SHA-256: ${esc(hash)}</p>`;
+}
+
+$('#pdfBtn').onclick=()=>{ const t=document.title; document.title=`NoxVille_Agreement_${lastData.discordId}`; window.print(); setTimeout(()=>document.title=t,500); };
+$('#txtBtn').onclick=()=>{
+  const b=new Blob([lastText],{type:'text/plain;charset=utf-8'}), a=document.createElement('a');
+  a.href=URL.createObjectURL(b); a.download=`NoxVille_Agreement_${lastData.discordId}.txt`; a.click(); URL.revokeObjectURL(a.href);
+};
+
+async function sendWebhook(f, ts){
+  try{
+    const sigBlob = await (await fetch(lastSigPng)).blob();
+    const txtBlob = new Blob([lastText],{type:'text/plain;charset=utf-8'});
+    const payload={username:`${S} Legal`,embeds:[{title:'📜 اتفاقية جديدة موقّعة',color:0xff7a1a,
+      fields:[{name:'الاسم',value:f.fullName},{name:'ديسكورد',value:`${f.discordName} (<@${f.discordId}>)`},{name:'الدور',value:f.role},{name:'الدولة',value:`${f.country} - ${f.city}`},{name:'SHA-256',value:'```'+lastHash+'```'}],timestamp:ts}]};
+    const fd=new FormData();
+    fd.append('payload_json',JSON.stringify(payload));
+    fd.append('files[0]',sigBlob,'signature.png');
+    fd.append('files[1]',txtBlob,`agreement_${f.discordId}.txt`);
+    await fetch(CONFIG.webhookUrl,{method:'POST',body:fd});
+  }catch(_){}
+}
+</script>
+</body>
+</html>
